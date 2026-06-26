@@ -1,0 +1,208 @@
+<?php
+
+namespace Database\Seeders\Imported;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class SellerPackagesSeeder extends Seeder
+{
+    public function run()
+    {
+    DB::table('seller_packages')->upsert([
+            // removed package id 5 (zero-priced) per subscription cleanup request
+            [
+                'id' => 6,
+                'price' => '20.00',
+                'product_upload_limit' => 250,
+                'subcategory_id' => 3,
+                'duration' => 365,
+                'services' => '3 "Standard Services"',
+                'commission_rate' => '10.00',
+                'visibility' => 'Boosted search placement',
+                'analytics' => 'Basic sales insights',
+                'support' => 'Email + chat',
+                'extras' => 'Custom storefront branding (logo, banner, colors)',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:08:24',
+                'updated_at' => '2025-11-08 16:08:24'
+            ],
+            [
+                'id' => 7,
+                'price' => '30.00',
+                'product_upload_limit' => 500,
+                'subcategory_id' => 4,
+                'duration' => 365,
+                'services' => '5 "Standard Services"',
+                'commission_rate' => '8.00',
+                'visibility' => 'Boosted search + featured rotation',
+                'analytics' => 'Buyer trend reports + repeat customer tracking',
+                'support' => 'Priority chat',
+                'extras' => 'Discounts & coupons, bulk upload via CSV/POS',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:09:54',
+                'updated_at' => '2025-11-08 16:09:54'
+            ],
+            [
+                'id' => 8,
+                'price' => '40.00',
+                'product_upload_limit' => 750,
+                'subcategory_id' => 5,
+                'duration' => 365,
+                'services' => '8 "Standard Services"',
+                'commission_rate' => '7.00',
+                'visibility' => 'Homepage category highlights',
+                'analytics' => 'Advanced dashboard (demographics, funnels)',
+                'support' => 'Priority + quarterly strategy call',
+                'extras' => 'Early access to select new tools',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:11:17',
+                'updated_at' => '2025-11-08 16:11:17'
+            ],
+            [
+                'id' => 9,
+                'price' => '20.00',
+                'product_upload_limit' => 500,
+                'subcategory_id' => 7,
+                'duration' => 365,
+                'services' => '5 "Pro Services"',
+                'commission_rate' => '8.00',
+                'visibility' => 'Boosted placement + verified badge',
+                'analytics' => null,
+                'support' => 'Chat support',
+                'extras' => 'Social media profile linking',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:12:48',
+                'updated_at' => '2025-11-08 16:12:48'
+            ],
+            [
+                'id' => 10,
+                'price' => '30.00',
+                'product_upload_limit' => 1000,
+                'subcategory_id' => 8,
+                'duration' => 365,
+                'services' => '10 "Pro Services"',
+                'commission_rate' => '7.00',
+                'visibility' => 'Sponsored placements + homepage highlights',
+                'analytics' => 'Referral & affiliate tracking',
+                'support' => null,
+                'extras' => 'Instagram/TikTok shop sync',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:14:02',
+                'updated_at' => '2025-11-08 16:14:02'
+            ],
+            [
+                'id' => 11,
+                'price' => '40.00',
+                'product_upload_limit' => 1500,
+                'subcategory_id' => 9,
+                'duration' => 365,
+                'services' => '15 "Pro Services"',
+                'commission_rate' => '6.00',
+                'visibility' => 'Guaranteed featured slots in campaigns',
+                'analytics' => null,
+                'support' => 'Dedicated account manager',
+                'extras' => 'Early beta feature access + influencer collab programs',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:14:58',
+                'updated_at' => '2025-11-08 16:14:58'
+            ],
+            [
+                'id' => 12,
+                'price' => '20.00',
+                'product_upload_limit' => 2500,
+                'subcategory_id' => 11,
+                'duration' => 365,
+                'services' => '10 "Enterprise Services"',
+                'commission_rate' => '6.00',
+                'visibility' => 'Priority ranking',
+                'analytics' => 'Deep-dive dashboards (CLV, funnels)',
+                'support' => 'Dedicated manager',
+                'extras' => null,
+                'status' => 1,
+                'created_at' => '2025-11-08 16:16:01',
+                'updated_at' => '2025-11-08 16:16:01'
+            ],
+            [
+                'id' => 13,
+                'price' => '30.00',
+                'product_upload_limit' => 5000,
+                'subcategory_id' => 12,
+                'duration' => 365,
+                'services' => '20 "Enterprise Services"',
+                'commission_rate' => '5.50',
+                'visibility' => 'Featured in curated campaigns',
+                'analytics' => null,
+                'support' => null,
+                'extras' => 'Fulfillment & delivery support',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:16:53',
+                'updated_at' => '2025-11-08 16:16:53'
+            ],
+            [
+                'id' => 14,
+                'price' => '40.00',
+                'product_upload_limit' => 7500,
+                'subcategory_id' => 13,
+                'duration' => 365,
+                'services' => '30 "Enterprise Services"',
+                'commission_rate' => '5.00',
+                'visibility' => 'Dedicated "Iconic Vendor" showcase',
+                'analytics' => null,
+                'support' => null,
+                'extras' => 'Co-marketing with Bumppa Marketplace',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:17:46',
+                'updated_at' => '2025-11-08 16:17:46'
+            ],
+            [
+                'id' => 15,
+                'price' => '20.00',
+                'product_upload_limit' => 10000,
+                'subcategory_id' => 15,
+                'duration' => 365,
+                'services' => '50 "Enterprise+ Services"',
+                'commission_rate' => '4.50',
+                'visibility' => 'Custom homepage promos',
+                'analytics' => null,
+                'support' => 'VIP concierge',
+                'extras' => null,
+                'status' => 1,
+                'created_at' => '2025-11-08 16:18:45',
+                'updated_at' => '2025-11-08 16:18:45'
+            ],
+            [
+                'id' => 16,
+                'price' => '30.00',
+                'product_upload_limit' => 25000,
+                'subcategory_id' => 16,
+                'duration' => 365,
+                'services' => '100 "Enterprise+ Services"',
+                'commission_rate' => '4.00',
+                'visibility' => 'Co-branded ad campaigns',
+                'analytics' => null,
+                'support' => null,
+                'extras' => 'Dedicated logistics & warehousing partners',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:19:42',
+                'updated_at' => '2025-11-08 16:19:42'
+            ],
+            [
+                'id' => 17,
+                'price' => '40.00',
+                'product_upload_limit' => 100000,
+                'subcategory_id' => 17,
+                'duration' => 365,
+                'services' => 'Unlimited "Enterprise+ Services"',
+                'commission_rate' => '3.00',
+                'visibility' => 'Global promotions & international reach',
+                'analytics' => null,
+                'support' => null,
+                'extras' => 'API integrations, enterprise partnerships, celebrity endorsement tie-ins',
+                'status' => 1,
+                'created_at' => '2025-11-08 16:20:30',
+                'updated_at' => '2025-11-08 16:20:30'
+            ],
+        ], ['id']);
+    }
+}

@@ -1,0 +1,4 @@
+[15-Sep-2024 18:26:44 GMT] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bumppabd/public_html/config/database.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bumppabd/public_html/config/database.php on line 16

@@ -1,0 +1,3 @@
+No PSR-4 mismatches found.
+
+No duplicate class declarations found.

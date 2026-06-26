@@ -1,0 +1,87 @@
+version: '3.8'
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: bumppa-app:latest
+        restart: always
+        environment:
+            APP_ENV: production
+            APP_DEBUG: 'false'
+        volumes:
+            - web-root:/var/www/html/public
+        networks:
+            - bumppa-network
+        depends_on:
+            - mysql
+            - redis
+
+    web:
+        image: nginx:alpine
+        restart: always
+        ports:
+            - "127.0.0.1:8080:80"
+        volumes:
+            - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+            - certbot-etc:/etc/letsencrypt
+            - certbot-var:/var/lib/letsencrypt
+            - web-root:/var/www/html/public
+        networks:
+            - bumppa-network
+        depends_on:
+            - app
+
+    mysql:
+        image: 'mysql/mysql-server:8.0'
+        restart: always
+        ports:
+            - "127.0.0.1:3306:3306"
+        environment:
+            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_DATABASE: '${DB_DATABASE}'
+            MYSQL_USER: '${DB_USERNAME}'
+            MYSQL_PASSWORD: '${DB_PASSWORD}'
+        volumes:
+            - mysql-data:/var/lib/mysql
+        networks:
+            - bumppa-network
+
+    redis:
+        image: 'redis:alpine'
+        restart: always
+        volumes:
+            - redis-data:/data
+        networks:
+            - bumppa-network
+
+    meilisearch:
+        image: 'getmeili/meilisearch:latest'
+        restart: always
+        environment:
+            MEILI_NO_ANALYTICS: 'true'
+            MEILI_MASTER_KEY: '${MEILISEARCH_MASTER_KEY:-some_secure_key_here}'
+        volumes:
+            - meili-data:/meili_data
+        networks:
+            - bumppa-network
+
+networks:
+    bumppa-network:
+        driver: bridge
+
+volumes:
+    mysql-data:
+        driver: local
+    redis-data:
+        driver: local
+    meili-data:
+        driver: local
+    certbot-etc:
+        driver: local
+    certbot-var:
+        driver: local
+    web-root:
+        driver: local

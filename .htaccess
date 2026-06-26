@@ -1,0 +1,24 @@
+## Root-level .htaccess to route all traffic into the Laravel public/ directory
+## Use this only if your host serves the repository root instead of /public.
+
+# Safety: hide directory listings at the repo root
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Do not rewrite if the request is already for /public
+    RewriteCond %{REQUEST_URI} !^/public/
+
+    # If the request is exactly the root, send it to public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Otherwise route everything into /public and let public/.htaccess handle Laravel
+    RewriteRule ^(.+)$ public/$1 [L,QSA]
+</IfModule>
+
+# If mod_rewrite is unavailable, gracefully redirect using mod_alias (URLs will show /public)
+<IfModule !mod_rewrite.c>
+    RedirectMatch 302 ^/$ /public/
+    RedirectMatch 302 ^/(.+)$ /public/$1
+</IfModule>
